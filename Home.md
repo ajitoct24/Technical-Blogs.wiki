@@ -55,16 +55,16 @@ b. Check if schema of event is same as schema in Hashmap, if not fetch latest sc
 c. After each fetch schema, Create Table and update table request we need to update hashmap for the future record
 In diagram, we can see grey boxes represents BigQuery hit. BigQuery only gets hit if there is any mismatch in schema. So, changes in schema will get handled gracefully withou any manual intervention
 
-Step 4. Route message to BigQuery table
+**Step 4. Route message to BigQuery table**
 Now we have all the information ready, we have a table name for the record, now how will write into sink? DynamicDestinations is to rescue. Use dynamic destination, implement getTable, getPartition & get schema method to process the BigQuery write.
 				
-Limitations:
-1. Column Datatype : As you can not detect column type from one value, you can not have correct datatype, hence instead of actual datatype we need to use String type for any new column. Although if tables are precreated with existing types, it will work fine with it.
+**Limitations:**
+1. Column Datatype: As you can not detect column type from one value, you can not have a correct datatype, hence instead of actual datatype we need to use String type for any new column. Although if tables are pre-created with existing types, it will work fine with it.
 
 
 
-Enhancements :
-Currently Parsor provided classes are not used like interfaces, we can change it to interface instead of class type.
+**Enhancements :**
+Currently Parsor provided classes are not used like interfaces, we can change it to an interface instead of class type.
 
-Conclusion :
-This solution works great with any type of data. We have tried and tested this pipeline. This generalized pipeline helps to integrate Pubsub to Bigquery with just a config file. You can save around 2weeks of estimate with this. Also, it is very possible to write custom JSON parser to have custom column name, custom destination table and custom partition.mn name, custom destination table and custom partition.
+**Conclusion :**
+This solution works great with any type of data. We have tried and tested this pipeline. This generalized pipeline helps to integrate Pubsub to Bigquery with just a config file. You can save around 2weeks of the estimate with this. Also, it is very possible to write custom JSON parser to have a custom column name, custom destination table, and custom partition.mn name, custom destination table, and custom partition.
